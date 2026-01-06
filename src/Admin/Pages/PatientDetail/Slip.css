@@ -1,0 +1,28 @@
+/* Slip.css */
+
+/* Normal screen styles */
+#print-area {
+  width: 350px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  margin-top: 20px;
+}
+
+/* Print-only styles */
+@media print {
+  body * {
+    visibility: hidden; /* poore page ko hide kar do */
+  }
+  #print-area, #print-area * {
+    visibility: visible; /* sirf slip box visible */
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: none; /* optional shadow remove */
+    width: 100%;
+  }
+}
